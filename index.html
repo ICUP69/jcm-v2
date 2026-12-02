@@ -680,11 +680,19 @@ footer{background:var(--black);padding:3.5rem 5rem;display:flex;justify-content:
         const btn = cform.querySelector('.fsub');
         btn.textContent = 'Sending...';
         btn.disabled = true;
-        const res = await fetch(cform.action, { method: 'POST', body: new FormData(cform), headers: { 'Accept': 'application/json' } });
-        if (res.ok) {
+        // A network failure rejects instead of returning a response; treat it like any
+        // other failed send so the button doesn't stay stuck on "Sending...".
+        let res = null;
+        try {
+          res = await fetch(cform.action, { method: 'POST', body: new FormData(cform), headers: { 'Accept': 'application/json' } });
+        } catch (err) {}
+        if (res && res.ok) {
           cform.reset();
           document.getElementById('form-success').style.display = 'block';
           btn.textContent = 'Sent!';
+          // Google Ads "Submit lead form" conversion. Only here, once Formspree has
+          // accepted the inquiry, so failed or retried attempts are never counted.
+          gtag('event', 'conversion', {'send_to': 'AW-18607813517/MAQxCK2ktsMdEI3n8qhF'});
         } else {
           btn.textContent = 'Error — try again';
           btn.disabled = false;
