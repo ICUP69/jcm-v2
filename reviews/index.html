@@ -149,6 +149,8 @@ footer{background:var(--black);padding:3rem 5rem;display:flex;justify-content:sp
 .f-logo-word{font-weight:300;font-size:0.85rem;letter-spacing:0.35em;text-transform:uppercase;color:rgba(255,255,255,0.6);}
 .f-tag{font-family:'Playfair Display',serif;font-size:0.85rem;color:rgba(255,255,255,0.45);}
 .f-copy{font-size:0.6rem;letter-spacing:0.15em;color:rgba(255,255,255,0.55);}
+.f-copy a{color:inherit;text-underline-offset:3px;}
+.f-copy a:hover{color:rgba(255,255,255,0.85);}
 
 @media(max-width:760px){
   .bar{padding:1.2rem 1.5rem;}
@@ -165,6 +167,14 @@ footer{background:var(--black);padding:3rem 5rem;display:flex;justify-content:sp
   .cf-turnstile{margin:0 -14px;}
 }
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18607813517"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18607813517');
+</script>
 </head>
 <body>
 
@@ -326,7 +336,7 @@ footer{background:var(--black);padding:3rem 5rem;display:flex;justify-content:sp
     <span class="f-logo-word" style="padding-left:0.9rem;">Media</span>
   </div>
   <div class="f-tag">Every moment, told cinematically.</div>
-  <div class="f-copy">© 2026 Jcruzz.Media LLC · Reno, NV</div>
+  <div class="f-copy">© 2026 Jcruzz.Media LLC · Reno, NV · <a href="/privacy">Privacy Policy</a></div>
 </footer>
 
 <script>
